@@ -1,0 +1,5 @@
+배경음악: "Shine 1 (loop)" - SkibkaMusic
+출처: https://freesound.org/people/SkibkaMusic/sounds/361139
+라이선스: CC0 1.0 (퍼블릭 도메인) https://creativecommons.org/publicdomain/zero/1.0/
+확인일: 2026-12-30 (Freesound 원본 페이지에서 확인)
+변경: 15초로 자르고 음량을 조정함

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>분기별 실습용 지수</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  @font-face{font-family:"Noto Sans KR";src:url("assets/fonts/NotoSansKR-VF.woff2") format("woff2");font-weight:100 900;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#F2F7F3;}
+  #root{position:absolute;inset:0;font-family:"Noto Sans KR",sans-serif;color:#0B1B17;background:#F2F7F3;}
+  .clip{position:absolute;inset:0;}
+  #s-badge{z-index:5;}
+  #badge{position:absolute;right:120px;top:90px;font-size:32px;font-weight:900;color:#fff;background:#0B1B17;border-radius:10px;padding:8px 22px;}
+  #head{position:absolute;left:120px;top:84px;width:1300px;transform-origin:left top;}
+  .title{font-size:84px;font-weight:900;letter-spacing:-0.035em;line-height:1.2;white-space:nowrap;}
+  .title em{font-style:normal;color:#0B7F58;}
+  .sub{font-size:36px;font-weight:700;color:#4B5D55;margin-top:14px;}
+  #sum{position:absolute;left:120px;top:84px;width:1440px;}
+
+  /* 세로 눈금: 1점 = 5.3px, 0점 = y 850 (모든 막대가 0에서 시작) */
+  .grid{position:absolute;left:200px;width:1600px;height:2px;background:#D3E2D8;transform-origin:left center;}
+  .grid.zero{height:4px;background:#8FA79A;}
+  .tick{position:absolute;left:110px;width:70px;text-align:right;font-size:28px;line-height:36px;font-weight:700;color:#4B5D55;font-variant-numeric:tabular-nums;}
+  .bar{position:absolute;width:230px;overflow:hidden;}
+  .in{position:absolute;inset:0;}
+  .fill{position:absolute;inset:0;border-radius:18px 18px 0 0;background-color:#0B7F58;}
+  #bar4 .fill{background:linear-gradient(180deg,#FFD84A,#E9A21F);}
+  .v{position:absolute;left:0;right:0;top:32px;text-align:center;font-size:84px;line-height:1;font-weight:900;letter-spacing:-0.03em;color:#fff;font-variant-numeric:tabular-nums;}
+  #bar4 .v{color:#2B1B00;font-size:112px;top:52px;}
+  #shine{position:absolute;top:-40px;bottom:-40px;left:-140px;width:110px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));}
+  .x{position:absolute;top:868px;width:300px;text-align:center;font-size:36px;line-height:46px;font-weight:700;color:#33443D;}
+  #trend{position:absolute;inset:0;width:1920px;height:1080px;}
+  #trend-line{fill:none;stroke:#5B3BE0;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100 120;stroke-dashoffset:110;}
+  .dot{fill:#fff;stroke:#5B3BE0;stroke-width:7;}
+  #note{position:absolute;left:1415px;top:286px;width:370px;text-align:center;font-size:40px;line-height:64px;font-weight:900;color:#fff;background:#5B3BE0;border-radius:14px;}
+  #src{position:absolute;left:120px;top:940px;font-size:30px;line-height:40px;font-weight:700;color:#4B5D55;}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="data-chart" data-start="0" data-duration="16"
+     data-width="1920" data-height="1080" data-fps="30">
+
+  <!-- ② 막대: 데이터 42 · 58 · 51 · 87 (막대 높이 = 값 × 5.3px) 2.2–16s -->
+  <section id="s-chart" class="clip" data-start="2.2" data-duration="13.8" data-track-index="1" data-track-kind="graphics">
+    <div class="grid" style="top:319px"></div><div class="grid" style="top:451.5px"></div>
+    <div class="grid" style="top:584px"></div><div class="grid" style="top:716.5px"></div>
+    <div class="tick" style="top:302px">100</div><div class="tick" style="top:434px">75</div>
+    <div class="tick" style="top:567px">50</div><div class="tick" style="top:699px">25</div>
+    <div class="tick" style="top:832px">0</div>
+    <div id="bar1" class="bar" style="left:285px;top:627.4px;height:222.6px"><div class="in"><div class="fill"></div><span class="v">42</span></div></div>
+    <div id="bar2" class="bar" style="left:685px;top:542.6px;height:307.4px"><div class="in"><div class="fill"></div><span class="v">58</span></div></div>
+    <div id="bar3" class="bar" style="left:1085px;top:579.7px;height:270.3px"><div class="in"><div class="fill"></div><span class="v">51</span></div></div>
+    <div id="bar4" class="bar" style="left:1485px;top:388.9px;height:461.1px"><div class="in"><div class="fill"></div><div id="shine"></div><span class="v">87</span></div></div>
+    <div class="grid zero" style="top:850px"></div>
+    <div id="x1" class="x" style="left:250px">1분기</div><div id="x2" class="x" style="left:650px">2분기</div>
+    <div id="x3" class="x" style="left:1050px">3분기</div><div id="x4" class="x" style="left:1450px">4분기</div>
+  </section>
+
+  <!-- ③ 추세선 9–16s: 막대 꼭대기를 그대로 잇는다 -->
+  <section id="s-trend" class="clip" data-start="9" data-duration="7" data-track-index="2" data-track-kind="graphics">
+    <svg id="trend" viewBox="0 0 1920 1080">
+      <path id="trend-line" pathLength="100" d="M400 627.4 L800 542.6 L1200 579.7 L1600 388.9"/>
+      <circle id="dot1" class="dot" cx="400" cy="627.4" r="13"/><circle id="dot2" class="dot" cx="800" cy="542.6" r="13"/>
+      <circle id="dot3" class="dot" cx="1200" cy="579.7" r="13"/><circle id="dot4" class="dot" cx="1600" cy="388.9" r="17"/>
+    </svg>
+    <div id="note">3분기보다 +36점</div>
+  </section>
+
+  <!-- ① 제목 0–13s -->
+  <section id="s-title" class="clip" data-start="0" data-duration="13" data-track-index="3" data-track-kind="graphics">
+    <div id="head">
+      <h1 id="t-main" class="title">분기별 지수, <em>4분기가 최고</em></h1>
+      <div id="t-sub" class="sub">실습용 지수 · 단위: 점</div>
+    </div>
+  </section>
+
+  <!-- ④ 요약 13–16s -->
+  <section id="s-sum" class="clip" data-start="13" data-duration="3" data-track-index="3" data-track-kind="graphics">
+    <div id="sum">
+      <div id="sum1" class="title">1분기 42점에서 4분기 87점</div>
+      <div id="sum2" class="sub" style="font-size:44px;color:#0B7F58;font-weight:900">두 배 넘게 올랐습니다</div>
+    </div>
+  </section>
+
+  <!-- 상시 표시 0–16s -->
+  <div id="s-badge" class="clip" data-start="0" data-duration="16" data-track-index="4" data-track-kind="graphics">
+    <div id="badge">실습용 예시</div>
+    <div id="src">출처 · 실습용 예시 데이터 (실제 통계 아님)</div>
+  </div>
+
+  <!-- 배경음악: Bertsz, CC0 (assets/bgm-LICENSE.txt) -->
+  <audio id="bgm" data-start="0" data-duration="16" data-track-index="5" data-volume="1" src="assets/bgm.wav"></audio>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const BARS = [42, 58, 51, 87], START = [2.9, 4.1, 5.3, 6.6], GROW = 1.2;
+
+  /* ① 제목: 크게 시작해 위로 올라가 차트 제목이 된다 */
+  tl.fromTo("#head", { x: -50, y: 300, scale: 1.45 }, { x: 0, duration: 0.6, ease: "power3.out" }, 0);
+  tl.fromTo("#t-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.5);
+  tl.to("#head", { y: 0, scale: 1, duration: 0.7, ease: "power3.inOut" }, 1.8);
+
+  /* ② 눈금 → 막대를 하나씩 */
+  tl.fromTo("#s-chart .grid", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out", stagger: 0.05 }, 2.3);
+  tl.fromTo("#s-chart .tick", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.05 }, 2.4);
+  BARS.forEach((value, i) => {
+    const n = i + 1, at = START[i];
+    tl.fromTo(`#x${n}`, { opacity: 0 }, { opacity: 1, duration: 0.3 }, at - 0.1);
+    tl.fromTo(`#bar${n} .in`, { yPercent: 101 }, { yPercent: 0, duration: GROW, ease: "power3.out" }, at);
+    // 숫자는 막대와 같은 곡선으로 오르고 정확한 값에서 멈춘다
+    const frames = GROW * 30;
+    for (let f = 0; f <= frames; f++) tl.set(`#bar${n} .v`, { textContent: String(Math.round(value * (1 - Math.pow(1 - f / frames, 4)))) }, at + f / 30);
+  });
+
+  /* ③ 금색 막대만 남기고 나머지는 차분하게, 추세선 */
+  tl.to("#bar1 .fill, #bar2 .fill, #bar3 .fill", { backgroundColor: "#5C776C", duration: 0.5 }, 8.6);
+  tl.fromTo("#shine", { x: 0 }, { x: 520, duration: 0.9, ease: "power2.inOut" }, 8.7);
+  tl.fromTo("#trend-line", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 1.6, ease: "power1.inOut", autoRound: false }, 9.4);
+  [9.45, 10.0, 10.4, 10.9].forEach((at, i) =>
+    tl.fromTo(`#dot${i + 1}`, { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, at));
+  tl.fromTo("#note", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 11.2);
+  tl.to("#head", { opacity: 0, y: -24, duration: 0.3, ease: "power2.in" }, 12.65);
+
+  /* ④ 요약: 차트는 그대로 두고 제목만 결론으로 바뀐다 */
+  tl.fromTo("#sum1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 13.05);
+  tl.fromTo("#sum2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 13.35);
+  tl.fromTo("#shine", { x: 0 }, { x: 520, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 13.6);
+  tl.to("#s-chart > *, #s-trend > *, #sum, #badge, #src", { opacity: 0, duration: 0.3 }, 15.6);
+
+  window.__timelines["data-chart"] = tl;
+</script>
+</body>
+</html>

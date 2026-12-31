@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>NOVA 가상 이어폰 광고</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  @font-face{font-family:"Noto Sans KR";src:url("assets/fonts/NotoSansKR-VF.woff2") format("woff2");font-weight:100 900;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#F24B22;}
+  #root{position:absolute;inset:0;font-family:"Noto Sans KR",sans-serif;color:#17131F;background:#F24B22;}
+  .clip{position:absolute;inset:0;}
+  #s-bg{z-index:1;} .back{z-index:2;} #s-3d{z-index:3;} .front{z-index:4;}
+  .fill{position:absolute;inset:0;}
+  #nova3d{position:absolute;inset:0;width:1920px;height:1080px;}
+  .giant{position:absolute;left:0;right:0;top:150px;text-align:center;font-size:640px;line-height:1.1;font-weight:900;letter-spacing:-0.045em;color:#FFF3E6;white-space:nowrap;}
+  .ch{display:inline-block;}
+  .tag{position:absolute;left:110px;bottom:92px;font-size:72px;line-height:1.2;font-weight:900;letter-spacing:-0.035em;}
+  .kind{position:absolute;right:110px;bottom:100px;font-size:48px;line-height:1.2;font-weight:700;letter-spacing:-0.02em;}
+  .pt{position:absolute;left:110px;top:340px;font-size:176px;line-height:1.16;font-weight:900;letter-spacing:-0.05em;white-space:nowrap;}
+  .pt em{font-style:normal;color:#D93A16;}
+  .off-k{position:absolute;left:116px;top:134px;font-size:112px;line-height:1.2;font-weight:900;letter-spacing:-0.04em;}
+  .off-n{position:absolute;left:84px;top:236px;width:1240px;font-size:690px;line-height:1.08;font-weight:900;letter-spacing:-0.06em;color:#FFF3E6;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .off-n small{font-size:380px;letter-spacing:0;margin-left:24px;}
+  .ripple{position:absolute;left:300px;top:140px;width:800px;height:800px;border-radius:50%;border:6px solid #FFF3E6;}
+  .cta-n{position:absolute;left:104px;top:206px;font-size:300px;line-height:1.1;font-weight:900;letter-spacing:-0.05em;white-space:nowrap;}
+  .pill{position:absolute;left:118px;top:566px;width:680px;height:196px;border-radius:98px;text-align:center;font-size:112px;line-height:188px;font-weight:900;letter-spacing:-0.04em;color:#17131F;background:#F24B22;}
+  .cta-s{position:absolute;left:122px;top:806px;font-size:44px;line-height:1.4;font-weight:700;letter-spacing:-0.02em;}
+  /* Magic UI Border Beam (MIT) */
+  .beam{position:absolute;inset:-18px;border-radius:116px;border:9px solid transparent;-webkit-mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;mask-composite:intersect;}
+  .beam b{position:absolute;width:300px;aspect-ratio:1;background:linear-gradient(to left,#17131F,#F24B22,transparent);offset-path:rect(0 auto auto 0 round 116px);}
+  #label{position:absolute;left:112px;top:52px;font-size:34px;line-height:60px;font-weight:700;letter-spacing:-0.01em;padding:0 26px;border-radius:30px;color:#FFF3E6;background:#17131F;}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="promo" data-start="0" data-duration="15"
+     data-width="1920" data-height="1080" data-fps="30">
+
+  <!-- 배경색: 장면이 바뀔 때 제품 자리에서 원으로 퍼진다 -->
+  <section id="s-bg" class="clip" data-start="0" data-duration="15" data-track-index="1" data-track-kind="graphics">
+    <div id="bg2" class="fill" style="background:#FFF3E6"></div>
+    <div id="bg3" class="fill" style="background:#F24B22"></div>
+    <div id="bg4" class="fill" style="background:#FFF3E6"></div>
+  </section>
+
+  <!-- ① 훅 0–2.88s: 글자는 제품 뒤에 선다 -->
+  <section id="s-hook" class="clip back" data-start="0" data-duration="2.88" data-track-index="2" data-track-kind="graphics">
+    <h1 id="hk-name" class="giant" data-layout-allow-overlap data-layout-allow-occlusion>NOVA</h1>
+    <div id="hk-tag" class="tag">선 없이, 소리만</div>
+    <div id="hk-kind" class="kind">가상 이어폰</div>
+  </section>
+
+  <!-- ② 포인트 2.88–7.68s -->
+  <section id="s-points" class="clip back" data-start="2.88" data-duration="4.8" data-track-index="2" data-track-kind="graphics">
+    <div id="p1" class="pt"><em>선 없이</em><br>자유롭게</div>
+    <div id="p2" class="pt">귀에 닿는<br><em>둥근 모양</em></div>
+    <div id="p3" class="pt">케이스에<br><em>쏙</em></div>
+  </section>
+
+  <!-- ③ 할인 7.68–11.52s -->
+  <section id="s-offer" class="clip back" data-start="7.68" data-duration="3.84" data-track-index="2" data-track-kind="graphics">
+    <div id="r1" class="ripple" data-layout-allow-overflow></div><div id="r2" class="ripple" data-layout-allow-overflow></div><div id="r3" class="ripple" data-layout-allow-overflow></div>
+    <div id="of-k" class="off-k">가상 할인</div>
+    <div id="of-n" class="off-n"><span id="num">30</span><small>%</small></div>
+  </section>
+
+  <!-- ④ 마무리 11.52–15s -->
+  <section id="s-cta" class="clip back" data-start="11.52" data-duration="3.48" data-track-index="2" data-track-kind="graphics">
+    <div id="ct-n" class="cta-n">NOVA</div>
+    <div id="ct-p" class="pill">30% 할인<div id="beam" class="beam"><b></b></div></div>
+    <div id="ct-s" class="cta-s">실습용으로 만든 가상 광고입니다</div>
+  </section>
+
+  <!-- 제품: three.js (MIT)로 직접 만든 3D 이어폰 -->
+  <section id="s-3d" class="clip" data-start="0" data-duration="15" data-track-index="3" data-track-kind="graphics">
+    <canvas id="nova3d" width="1920" height="1080"></canvas>
+  </section>
+
+  <section id="s-label" class="clip front" data-start="0" data-duration="15" data-track-index="4" data-track-kind="graphics">
+    <div id="label">실습용 예시</div>
+  </section>
+
+  <!-- 소리는 모두 CC0 (assets/sound-LICENSE.txt) -->
+  <audio id="bgm" data-start="0" data-duration="15" data-track-index="5" data-volume="1" src="assets/bgm.wav"></audio>
+  <audio id="fx1" data-start="2.66" data-duration="0.8" data-track-index="6" data-volume="0.4" src="assets/whoosh-a.mp3"></audio>
+  <audio id="fx2" data-start="7.3" data-duration="0.72" data-track-index="6" data-volume="0.8" src="assets/whoosh-b.mp3"></audio>
+  <audio id="fx3" data-start="11.3" data-duration="0.8" data-track-index="6" data-volume="0.4" src="assets/whoosh-a.mp3"></audio>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+
+  /* 음악 125bpm: 한 박 0.48초. 장면은 모두 박자 위에서 바뀐다 */
+  const wipe = (id, x, y, at) => tl.fromTo(id, { clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(2100px at ${x}px ${y}px)`, duration: 0.5, ease: "power2.in" }, at - 0.4);
+  wipe("#bg2", 960, 540, 2.88); wipe("#bg3", 1400, 620, 7.68); wipe("#bg4", 1600, 680, 11.52);
+
+  /* Magic UI Text Animate의 blurInUp (MIT) */
+  const blurIn = (sel, at) => {
+    const chars = [];
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 1) return n.classList.contains("beam") ? null : walk(n);
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((w) => {
+        if (!w.trim()) return f.append(w);
+        [...w].forEach((c) => { const e = document.createElement("span"); e.className = "ch"; e.textContent = c; f.append(e); chars.push(e); });
+      });
+      n.replaceWith(f);
+    });
+    walk(document.querySelector(sel));
+    tl.fromTo(chars, { opacity: 0, y: 50, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", stagger: 0.03 }, at);
+  };
+
+  /* ① */
+  tl.fromTo("#hk-name", { scale: 1.06 }, { scale: 1, duration: 2.4, ease: "power2.out" }, 0);
+  tl.fromTo("#hk-tag", { x: -40 }, { x: 0, duration: 0.6, ease: "power3.out" }, 0);
+  tl.fromTo("#hk-kind", { x: 40 }, { x: 0, duration: 0.6, ease: "power3.out" }, 0);
+  tl.to("#s-hook > *", { opacity: 0, duration: 0.2, ease: "power2.in" }, 2.56);
+
+  /* ② */
+  const point = (id, at, end) => { blurIn(id, at); tl.fromTo(id, { x: 0 }, { x: -60, opacity: 0, duration: 0.16, ease: "power2.in", immediateRender: false }, end - 0.16); };
+  point("#p1", 2.9, 4.32); point("#p2", 4.32, 5.76); point("#p3", 5.76, 7.6);
+
+  /* ③ 숫자 올라가기: Magic UI Number Ticker 방식 */
+  const num = document.querySelector("#num"), n = { v: 10 };
+  const put = () => { num.textContent = String(Math.round(n.v)); };
+  tl.fromTo(n, { v: 10 }, { v: 30, duration: 0.72, ease: "power3.out", onUpdate: put }, 7.68);
+  tl.fromTo("#of-n", { scale: 0.72, transformOrigin: "20% 60%" }, { scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 7.68);
+  tl.fromTo("#of-k", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 7.8);
+  [8.64, 9.6, 10.56].forEach((at) => { tl.to("#of-n", { scale: 1.035, duration: 0.08, ease: "power2.out" }, at); tl.to("#of-n", { scale: 1, duration: 0.3, ease: "power2.out" }, at + 0.08); });
+  ["#r1", "#r2", "#r3"].forEach((r, i) => tl.fromTo(r, { scale: 0.5, opacity: 0.55 }, { scale: 2.1, opacity: 0, duration: 1.5, ease: "power2.out" }, 7.68 + i * 0.96));
+  tl.to("#of-k, #of-n", { opacity: 0, duration: 0.16, ease: "power2.in" }, 11.34);
+
+  /* ④ */
+  blurIn("#ct-n", 11.55);
+  tl.fromTo("#ct-p", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 12.0);
+  tl.fromTo("#ct-s", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 12.3);
+  tl.fromTo("#beam b", { offsetDistance: "0%" }, { offsetDistance: "100%", duration: 2.5, ease: "none" }, 12.4);
+  tl.fromTo("#beam", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 12.4);
+
+  /* 제품 움직임: 영상 시간으로만 계산하는 상태값. 그리기는 아래 three.js가 맡는다 */
+  const S = { x: 0, y: 0.1, s: 1.5, rx: 0.05, ry: -0.35 }, l = { x: -0.85, y: 0.35, z: 0, rx: 0.1, ry: 0.5, rz: 0.24, s: 1 }, r = { x: 0.85, y: 0.35, z: 0, rx: 0.1, ry: -0.5, rz: -0.24, s: 1 }, c = { s: 0, y: -0.4, lid: 1.9 };
+  window.nova = { S, l, r, c };
+  const go = (o, v, at, d = 0.6, e = "power3.inOut") => tl.to(o, { ...v, duration: d, ease: e }, at);
+  go(S, { s: 1.72, ry: 0.35 }, 0, 2.5, "sine.inOut"); go(l, { rx: -0.1 }, 0, 2.5, "sine.inOut"); go(r, { rx: 0.3 }, 0, 2.5, "sine.inOut");
+  /* 선 없이 자유롭게: 두 짝이 따로 떠다닌다 */
+  go(S, { x: 2.35, y: 0.1, s: 1.75, ry: 0 }, 2.5);
+  go(l, { x: -0.7, y: 0.15, ry: 0.9, rz: 0.45 }, 2.5); go(r, { x: 0.75, y: 0.75, ry: -0.9, rz: -0.5 }, 2.5);
+  go(l, { y: 0.45, ry: 1.3 }, 3.1, 0.9, "sine.inOut"); go(r, { y: 0.4, ry: -1.3 }, 3.1, 0.9, "sine.inOut");
+  /* 둥근 모양: 한 짝을 크게 돌려 본다 */
+  go(S, { s: 2.9, x: 2.55, y: -0.05 }, 4.05); go(l, { x: 0, y: 0.35, ry: -0.75, rx: 0.15, rz: 0.15 }, 4.05); go(r, { x: 3.2, y: 1.6 }, 4.05);
+  go(l, { ry: 0.35 }, 4.65, 0.75, "sine.inOut");
+  /* 케이스에 쏙 */
+  go(S, { s: 1.75, x: 2.35, y: -0.35, rx: 0.32, ry: -0.35 }, 5.45); go(c, { s: 1 }, 5.45);
+  go(l, { x: -0.48, y: 1.32, ry: -0.9, rx: 0, rz: 0, s: 0.6 }, 5.45, 0.55); go(r, { x: 0.48, y: 1.32, ry: 0.9, rx: 0, rz: 0, s: 0.6 }, 5.45, 0.55);
+  go(l, { y: 0.1 }, 6.05, 0.32, "power2.in"); go(r, { y: 0.1 }, 6.2, 0.32, "power2.in");
+  go(c, { lid: 0 }, 6.62, 0.4, "power2.in"); go(S, { ry: 0.35 }, 6.2, 1.0, "sine.inOut");
+  /* 할인: 뚜껑이 열리며 튀어나온다 */
+  go(S, { x: 3.55, y: -1.05, s: 1.28, rx: 0.22, ry: -0.3 }, 7.25, 0.45);
+  go(c, { lid: 1.9 }, 7.6, 0.25, "power2.out");
+  go(l, { x: -0.62, y: 1.75, rz: 0.16, ry: -0.6, s: 0.82 }, 7.7, 0.5, "back.out(1.6)"); go(r, { x: 0.62, y: 2.0, rz: -0.16, ry: 0.6, s: 0.82 }, 7.76, 0.5, "back.out(1.6)");
+  go(l, { y: 1.9, ry: -1.1 }, 8.3, 2.8, "sine.inOut"); go(r, { y: 1.75, ry: 1.1 }, 8.3, 2.8, "sine.inOut"); go(S, { ry: 0.15 }, 8.0, 3.1, "sine.inOut");
+  /* 마무리 */
+  go(S, { x: 2.45, y: -0.85, s: 1.5, ry: -0.3 }, 11.15);
+  go(l, { x: -0.52, y: 1.35, ry: -0.8, rz: 0.12, s: 0.78 }, 11.15); go(r, { x: 0.52, y: 1.47, ry: 0.8, rz: -0.12, s: 0.78 }, 11.15);
+  go(S, { ry: 0.12 }, 11.8, 3.1, "sine.out"); go(l, { y: 1.47 }, 11.8, 3.1, "sine.inOut"); go(r, { y: 1.35 }, 11.8, 3.1, "sine.inOut");
+
+  tl.eventCallback("onUpdate", () => window.nova.draw && window.nova.draw());
+
+  window.__timelines["promo"] = tl;
+</script>
+
+<script type="module">
+  import * as THREE from "./assets/three.module.min.js";
+  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("nova3d"), alpha: true, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(1920, 1080, false);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(28, 16 / 9, 0.1, 60); camera.position.set(0, 0, 12);
+
+  /* 스튜디오 조명: 큰 판 조명이 표면에 비친다 */
+  const studio = new THREE.Scene(); studio.background = new THREE.Color(0x4a4048);
+  const panel = (x, y, z, w, h, c, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(p), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m); };
+  panel(0, 9, 3, 10, 5, 0xffffff, 9); panel(-9, 2, 4, 2.4, 9, 0xffffff, 9); panel(9, 1, 2, 2, 9, 0xffd9c8, 7); panel(0, -8, 4, 9, 3, 0xff8a66, 2.5);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(studio, 0.02).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-4, 6, 7); scene.add(key);
+
+  const shell = new THREE.MeshPhysicalMaterial({ color: 0x1b1722, roughness: 0.32, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const metal = new THREE.MeshStandardMaterial({ color: 0xffb08a, roughness: 0.2, metalness: 1 });
+  const soft = new THREE.MeshStandardMaterial({ color: 0xf3e9dd, roughness: 0.6 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x0b090e, roughness: 0.8, side: THREE.DoubleSide });
+  const add = (g, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); g.add(m); return m; };
+  const lathe = (pts) => new THREE.LatheGeometry(new THREE.SplineCurve(pts.map((p) => new THREE.Vector2(p[0], p[1]))).getPoints(48), 64);
+
+  /* 이어폰 한 짝 */
+  const bud = (mirror) => {
+    const outer = new THREE.Group(), g = new THREE.Group(); outer.add(g); g.scale.x = mirror;
+    add(g, new THREE.SphereGeometry(0.5, 64, 48), shell).scale.set(0.86, 0.96, 0.92);
+    const nozzle = new THREE.Group(); nozzle.position.set(0.3, 0.1, 0.08); nozzle.rotation.set(0.2, 0, -Math.PI / 2 + 0.35); g.add(nozzle);
+    add(nozzle, new THREE.CylinderGeometry(0.2, 0.3, 0.26, 48), shell, 0, 0.08, 0);
+    add(nozzle, new THREE.CylinderGeometry(0.215, 0.215, 0.04, 48), metal, 0, 0.21, 0);
+    add(nozzle, lathe([[0.17, 0.2], [0.31, 0.24], [0.34, 0.32], [0.27, 0.46], [0.16, 0.54], [0.09, 0.545], [0.07, 0.5]]), soft);
+    add(nozzle, new THREE.CircleGeometry(0.09, 32), dark, 0, 0.505, 0).rotation.x = -Math.PI / 2;
+    add(g, new THREE.CapsuleGeometry(0.17, 1.0, 16, 48), shell, -0.16, -0.72, 0);
+    add(g, new THREE.CylinderGeometry(0.174, 0.174, 0.07, 48), metal, -0.16, -1.16, 0);
+    const pad = add(g, new THREE.CylinderGeometry(0.2, 0.2, 0.03, 48), metal, -0.425, 0.02, 0); pad.rotation.z = Math.PI / 2;
+    const pad2 = add(g, new THREE.CylinderGeometry(0.17, 0.17, 0.034, 48), shell, -0.428, 0.02, 0); pad2.rotation.z = Math.PI / 2;
+    return outer;
+  };
+
+  /* 케이스: 둥근 조약돌 모양을 위아래로 나눈 것 */
+  const A = 1.2, B = 0.95, D = 0.62, E1 = 0.62, E2 = 0.72, CUT = 0.12;
+  const pw = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e);
+  const pebble = (from, to) => {
+    const N = 96, M = 40, pos = [], nor = [], idx = [];
+    for (let i = 0; i <= M; i++) for (let j = 0; j <= N; j++) {
+      const f = from + (to - from) * i / M, h = j / N * Math.PI * 2, cf = Math.max(0, Math.cos(f));
+      pos.push(A * pw(cf, E1) * pw(Math.cos(h), E2), B * pw(Math.sin(f), E1), D * pw(cf, E1) * pw(Math.sin(h), E2));
+      const v = new THREE.Vector3(pw(cf, 2 - E1) * pw(Math.cos(h), 2 - E2) / A, pw(Math.sin(f), 2 - E1) / B, pw(cf, 2 - E1) * pw(Math.sin(h), 2 - E2) / D).normalize();
+      nor.push(v.x, v.y, v.z);
+      if (i < M && j < N) { const a = i * (N + 1) + j, b = a + N + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); return g;
+  };
+  const F = Math.asin(Math.pow(CUT / B, 1 / E1)), cf = Math.pow(Math.cos(F), E1);
+  const rim = (k) => new THREE.Shape(Array.from({ length: 96 }, (_, j) => { const h = j / 96 * Math.PI * 2; return new THREE.Vector2(A * k * cf * pw(Math.cos(h), E2), D * k * cf * pw(Math.sin(h), E2)); }));
+  const caseG = new THREE.Group(), lid = new THREE.Group();
+  const shell2 = shell.clone(); shell2.side = THREE.DoubleSide;
+  add(caseG, pebble(-Math.PI / 2, F), shell2);
+  add(caseG, new THREE.ShapeGeometry(rim(1)), metal, 0, CUT - 0.004, 0).rotation.x = -Math.PI / 2;
+  add(caseG, new THREE.ShapeGeometry(rim(0.94)), dark, 0, CUT, 0).rotation.x = -Math.PI / 2;
+  add(caseG, new THREE.SphereGeometry(0.035, 24, 16), new THREE.MeshBasicMaterial({ color: 0xf24b22 }), 0, -0.08, D * 0.995);
+  const hole = new THREE.MeshBasicMaterial({ color: 0x050407 });
+  [-0.52, 0.52].forEach((x) => { const h = add(caseG, new THREE.CircleGeometry(0.27, 48), hole, x, CUT + 0.004, 0); h.rotation.x = -Math.PI / 2; });
+  lid.position.set(0, CUT, -D * 0.95); caseG.add(lid);
+  add(lid, pebble(F, Math.PI / 2), shell2, 0, -CUT, D * 0.95);
+  const under = metal.clone(); under.side = THREE.DoubleSide;
+  add(lid, new THREE.ShapeGeometry(rim(1)), under, 0, 0.006, D * 0.95).rotation.x = -Math.PI / 2;
+  add(lid, new THREE.ShapeGeometry(rim(0.94)), dark, 0, 0.002, D * 0.95).rotation.x = -Math.PI / 2;
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = 128;
+  const c2 = cv.getContext("2d"); c2.fillStyle = "#FFB08A"; c2.font = "900 96px Arial, sans-serif"; c2.textAlign = "center"; c2.textBaseline = "middle"; c2.fillText("NOVA", 256, 68);
+  const logo = new THREE.CanvasTexture(cv); logo.colorSpace = THREE.SRGBColorSpace;
+  add(caseG, new THREE.PlaneGeometry(0.72, 0.18), new THREE.MeshBasicMaterial({ map: logo, transparent: true }), 0, -0.36, D + 0.012);
+
+  const set = new THREE.Group(), L = bud(1), R = bud(-1); set.add(L, R, caseG); scene.add(set);
+
+  const { S, l, r, c } = window.nova;
+  const put3 = (g, o) => { g.position.set(o.x, o.y, o.z); g.rotation.set(o.rx, o.ry, o.rz); g.scale.setScalar(o.s); };
+  const draw = () => {
+    set.position.set(S.x, S.y, 0); set.rotation.set(S.rx, S.ry, 0); set.scale.setScalar(S.s);
+    put3(L, l); put3(R, r); L.visible = R.visible = c.lid > 0.75;
+    caseG.visible = c.s > 0.01; caseG.scale.setScalar(Math.max(0.01, c.s)); caseG.position.y = c.y; lid.rotation.x = -c.lid;
+    renderer.render(scene, camera);
+  };
+  window.addEventListener("hf-seek", draw);
+  window.nova.draw = draw;
+  draw();
+</script>
+</body>
+</html>

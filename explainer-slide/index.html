@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>HyperFrames 설치부터 MP4까지</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  @font-face{font-family:"Noto Sans KR";src:url("assets/fonts/NotoSansKR-VF.woff2") format("woff2");font-weight:100 900;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#E6ECFB;}
+  #root{position:absolute;inset:0;overflow:hidden;font-family:"Noto Sans KR",sans-serif;color:#10162F;background:#E6ECFB;}
+  .clip{position:absolute;inset:0;}
+  #s-bg{z-index:1;overflow:hidden;} .slide{z-index:2;} #s-win{z-index:3;} #s-rail{z-index:4;}
+  #disc{position:absolute;left:1010px;top:80px;width:820px;height:820px;border-radius:50%;background:#2743E3;}
+  .h{position:absolute;left:112px;top:150px;width:800px;font-size:112px;line-height:1.16;font-weight:900;letter-spacing:-0.05em;white-space:nowrap;}
+  #sl1 .h{font-size:100px;}
+  .rows{position:absolute;left:116px;top:500px;width:780px;}
+  .row{height:104px;display:flex;align-items:center;gap:30px;font-size:50px;font-weight:700;letter-spacing:-0.03em;white-space:nowrap;}
+  .row b{flex:none;width:36px;font-size:50px;font-weight:900;color:#2743E3;font-variant-numeric:tabular-nums;}
+  .row code{font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:-0.04em;color:#2743E3;}
+  #sl5{color:#fff;} #sl5 .row b,#sl5 .row code{color:#FFE27A;}
+  /* 창 하나가 끝까지 남고 안쪽 화면만 넘어간다 */
+  #win{position:absolute;left:968px;top:180px;width:840px;height:620px;border-radius:28px;overflow:hidden;background:#10162F;box-shadow:0 40px 80px rgba(16,22,47,.35);}
+  #bar{position:absolute;left:0;right:0;top:0;height:72px;background:#1D2547;}
+  #bar i{position:absolute;top:27px;width:18px;height:18px;border-radius:50%;background:#5B679B;}
+  .name{position:absolute;left:0;right:0;top:0;text-align:center;font-size:30px;line-height:72px;font-weight:700;color:#D5DCF7;}
+  .page{position:absolute;left:0;top:72px;width:840px;height:548px;}
+  .code{position:absolute;left:52px;top:46px;font-family:"JetBrains Mono","Noto Sans KR",monospace;font-size:36px;line-height:62px;font-weight:700;letter-spacing:-0.02em;color:#EEF1FF;white-space:pre;}
+  .g{color:#7FE3B5;}.y{color:#FFE27A;}.b{color:#9DB2FF;}
+  .ln{height:62px;}
+  .film{background:#FFE27A;}
+  .hello{position:absolute;left:0;right:0;top:172px;text-align:center;font-size:128px;line-height:1.2;font-weight:900;letter-spacing:-0.05em;color:#10162F;}
+  .ch{display:inline-block;white-space:pre;}
+  .track{position:absolute;left:52px;right:52px;bottom:48px;height:14px;border-radius:14px;overflow:hidden;background:rgba(16,22,47,.2);}
+  .track b{display:block;width:100%;height:100%;background:#2743E3;transform-origin:left center;}
+  #ok{position:absolute;right:36px;top:32px;font-size:34px;line-height:64px;font-weight:900;padding:0 26px;border-radius:32px;color:#0B3B26;background:#7FE3B5;}
+  #file{position:absolute;left:52px;top:232px;width:736px;height:260px;border-radius:22px;background:#FFE27A;}
+  #file span{position:absolute;left:226px;top:0;font-size:72px;line-height:260px;font-weight:900;letter-spacing:-0.04em;color:#10162F;}
+  #file svg{position:absolute;left:52px;top:65px;}
+  /* Magic UI Border Beam (MIT) */
+  .beam{position:absolute;inset:0;border-radius:22px;border:8px solid transparent;-webkit-mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;mask-composite:intersect;}
+  .beam b{position:absolute;width:260px;aspect-ratio:1;background:linear-gradient(to left,#2743E3,#7FE3B5,transparent);offset-path:rect(0 auto auto 0 round 22px);}
+  #rail{position:absolute;left:112px;top:926px;width:1696px;height:76px;border-radius:38px;}
+  #railbg{position:absolute;inset:0;border-radius:38px;background:#10162F;opacity:.1;}
+  #pill{position:absolute;left:0;top:0;width:339.2px;height:76px;border-radius:38px;background-color:#2743E3;}
+  .st{position:absolute;top:0;width:339.2px;text-align:center;font-size:36px;line-height:76px;font-weight:700;letter-spacing:-0.02em;color:#10162F;}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="explainer-slide" data-start="0" data-duration="20"
+     data-width="1920" data-height="1080" data-fps="30">
+
+  <section id="s-bg" class="clip" data-start="0" data-duration="20" data-track-index="1" data-track-kind="graphics"><div id="disc" data-layout-allow-overflow></div></section>
+
+  <!-- 왼쪽 글: 슬라이드마다 제목 하나와 핵심 세 줄 -->
+  <section id="sl1" class="clip slide" data-start="0" data-duration="4" data-track-index="2" data-track-kind="graphics">
+    <h1 class="h">HyperFrames<br>설치부터 MP4까지</h1>
+    <div class="rows"><div class="row"><b>1</b><span>준비물 설치하기</span></div><div class="row"><b>2</b><span>HTML로 화면 만들기</span></div><div class="row"><b>3</b><span>MP4로 내보내기</span></div></div>
+  </section>
+  <section id="sl2" class="clip slide" data-start="3.75" data-duration="4.25" data-track-index="7" data-track-kind="graphics">
+    <h2 class="h">준비물부터<br>설치해요</h2>
+    <div class="rows"><div class="row"><b>1</b><span>Node.js 22.19 이상</span></div><div class="row"><b>2</b><span>영상 변환기 FFmpeg</span></div><div class="row"><b>3</b><span><code>doctor</code>로 설치 점검</span></div></div>
+  </section>
+  <section id="sl3" class="clip slide" data-start="7.75" data-duration="4.25" data-track-index="2" data-track-kind="graphics">
+    <h2 class="h">HTML로<br>화면을 만들어요</h2>
+    <div class="rows"><div class="row"><b>1</b><span><code>init</code>으로 새 폴더 만들기</span></div><div class="row"><b>2</b><span>HTML로 글자 넣기</span></div><div class="row"><b>3</b><span>GSAP으로 움직이기</span></div></div>
+  </section>
+  <section id="sl4" class="clip slide" data-start="11.75" data-duration="4.25" data-track-index="7" data-track-kind="graphics">
+    <h2 class="h">뽑기 전에<br>확인해요</h2>
+    <div class="rows"><div class="row"><b>1</b><span><code>preview</code>로 재생하기</span></div><div class="row"><b>2</b><span><code>check</code>로 오류 찾기</span></div><div class="row"><b>3</b><span><code>snapshot</code>으로 장면 보기</span></div></div>
+  </section>
+  <section id="sl5" class="clip slide" data-start="16" data-duration="4" data-track-index="2" data-track-kind="graphics">
+    <h2 class="h">MP4로<br>내보내요</h2>
+    <div class="rows"><div class="row"><b>1</b><span><code>render</code> 한 줄로 시작</span></div><div class="row"><b>2</b><span>내 컴퓨터에서 변환</span></div><div class="row"><b>3</b><span>MP4 파일 완성</span></div></div>
+  </section>
+
+  <!-- 오른쪽 창 -->
+  <section id="s-win" class="clip" data-start="0" data-duration="20" data-track-index="3" data-track-kind="graphics">
+    <div id="win">
+      <div id="pg1" class="page film"><div class="hello">안녕, 영상!</div><div class="track"><b id="t1"></b></div></div>
+      <div id="pg2" class="page"><div class="code"><div class="ln" id="k2"><span class="g">&gt;</span> npx hyperframes <span class="y">doctor</span></div><div class="ln"></div><div class="ln d2"><span class="g">✓</span> Node.js</div><div class="ln d2"><span class="g">✓</span> FFmpeg</div><div class="ln d2"><span class="g">✓</span> Chrome</div></div></div>
+      <div id="pg3" class="page"><div class="code"><div class="ln" id="k3a"><span class="b">&lt;h1</span> id=<span class="y">"title"</span><span class="b">&gt;</span></div><div class="ln" id="k3b">  안녕, 영상!</div><div class="ln" id="k3c"><span class="b">&lt;/h1&gt;</span></div><div class="ln"></div><div class="ln" id="k3d">tl.<span class="b">from</span>(<span class="y">"#title"</span>, {</div><div class="ln" id="k3e">  y: <span class="g">80</span>, opacity: <span class="g">0</span></div><div class="ln" id="k3f">})</div></div></div>
+      <div id="pg4" class="page film"><div id="hello4" class="hello">안녕, 영상!</div><div id="ok">오류 0개</div><div class="track"><b id="t4"></b></div></div>
+      <div id="pg5" class="page"><div class="code"><div class="ln" id="k5"><span class="g">&gt;</span> npx hyperframes <span class="y">render</span></div></div>
+        <div class="track" style="bottom:auto;top:146px;background:rgba(255,255,255,.18)"><b id="t5" style="background:#7FE3B5"></b></div>
+        <div id="file"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="65" fill="#10162F"/><path d="M50 38 L96 65 L50 92 Z" fill="#FFE27A"/></svg><span>video.mp4</span><div id="beam" class="beam"><b></b></div></div></div>
+      <div id="bar"><i style="left:28px"></i><i style="left:58px"></i><i style="left:88px"></i>
+        <div id="n1" class="name">video.mp4</div><div id="n2" class="name">터미널</div><div id="n3" class="name">index.html</div><div id="n4" class="name">미리보기</div><div id="n5" class="name">터미널</div></div>
+    </div>
+  </section>
+
+  <!-- 아래 진행 표시 -->
+  <section id="s-rail" class="clip" data-start="0" data-duration="20" data-track-index="4" data-track-kind="graphics">
+    <div id="rail"><div id="railbg"></div><div id="pill"></div>
+      <div id="st1" class="st" style="left:0">소개</div><div id="st2" class="st" style="left:339.2px">설치</div><div id="st3" class="st" style="left:678.4px">제작</div><div id="st4" class="st" style="left:1017.6px">확인</div><div id="st5" class="st" style="left:1356.8px">MP4</div></div>
+  </section>
+
+  <!-- 소리는 모두 CC0 (assets/sound-LICENSE.txt) -->
+  <audio id="bgm" data-start="0" data-duration="20" data-track-index="5" data-volume="1" src="assets/bgm.wav"></audio>
+  <audio id="w2" data-start="3.76" data-duration="0.8" data-track-index="6" data-volume="0.22" src="assets/whoosh-a.mp3"></audio>
+  <audio id="w3" data-start="7.76" data-duration="0.8" data-track-index="6" data-volume="0.22" src="assets/whoosh-a.mp3"></audio>
+  <audio id="w4" data-start="11.76" data-duration="0.8" data-track-index="6" data-volume="0.22" src="assets/whoosh-a.mp3"></audio>
+  <audio id="w5" data-start="15.76" data-duration="0.8" data-track-index="6" data-volume="0.3" src="assets/whoosh-a.mp3"></audio>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+
+  const type = (sel, at, dur) => {
+    const chars = [];
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 1) return walk(n);
+      const f = document.createDocumentFragment();
+      [...n.textContent].forEach((c) => { const e = document.createElement("span"); e.className = "ch"; e.textContent = c; f.append(e); chars.push(e); });
+      n.replaceWith(f);
+    });
+    walk(document.querySelector(sel));
+    chars.forEach((e, i) => tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.034 }, at + dur * i / chars.length));
+  };
+
+  /* 왼쪽 글: Magic UI Blur Fade (MIT). 첫 장은 0초부터 제목이 보인다 */
+  for (let n = 1; n <= 5; n++) {
+    const s = (n - 1) * 4, p = "#sl" + n;
+    if (n > 1) tl.fromTo(p + " .h", { opacity: 0, y: 44, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, n === 5 ? s : s - 0.22);
+    tl.fromTo(p + " .row", { opacity: 0, y: 34, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", stagger: 0.22 }, n === 1 ? 0.3 : n === 5 ? s + 0.2 : s);
+    if (n < 5) tl.to([p + " .h", p + " .rows"], { opacity: 0, y: -36, duration: 0.3, ease: "power2.in", stagger: 0.04 }, s + 3.52);
+  }
+
+  /* 창 안쪽 화면과 진행 표시: 경계 앞뒤 0.8초 동안 이어서 넘어간다 */
+  const X = [1010, 1130, 930, 1100, 1010], Y = [80, 40, 110, 130, 80];
+  for (let n = 1; n <= 5; n++) {
+    const at = (n - 1) * 4 - 0.4;
+    if (n > 1) {
+      tl.set("#pg" + n, { visibility: "visible" }, at);
+      tl.fromTo("#pg" + n, { x: 840 }, { x: 0, immediateRender: true, duration: 0.8, ease: "power3.inOut" }, at);
+      tl.to("#pg" + (n - 1), { x: -840, duration: 0.8, ease: "power3.inOut" }, at);
+      tl.set("#pg" + (n - 1), { visibility: "hidden" }, at + 0.8);
+      tl.to("#n" + (n - 1), { opacity: 0, duration: 0.2 }, at + 0.15);
+      tl.fromTo("#n" + n, { opacity: 0 }, { opacity: 1, duration: 0.25 }, at + 0.4);
+      tl.to("#pill", { x: 339.2 * (n - 1), duration: 0.8, ease: "power3.inOut" }, at);
+      tl.to("#st" + (n - 1), { color: n === 5 ? "#ffffff" : "#10162F", duration: 0.3 }, at + 0.2);
+      tl.to("#st" + n, { color: n === 5 ? "#2743E3" : "#ffffff", duration: 0.3 }, at + 0.35);
+      if (n < 5) tl.to("#disc", { x: X[n - 1] - 1010, y: Y[n - 1] - 80, duration: 1.1, ease: "power2.inOut" }, at - 0.1);
+    } else tl.set("#st1", { color: "#ffffff" }, 0);
+  }
+  tl.set(["#pg2", "#pg3", "#pg4", "#pg5"], { visibility: "hidden" }, 0);
+
+  /* 마지막 장: 뒤의 원이 화면 전체로 번진다 */
+  tl.to("#disc", { scale: 5, duration: 0.8, ease: "power3.inOut" }, 15.55);
+  tl.to("#pill", { backgroundColor: "#ffffff", duration: 0.3 }, 15.9);
+  tl.to("#railbg", { backgroundColor: "#ffffff", opacity: 0.18, duration: 0.3 }, 15.9);
+  tl.to(["#st1", "#st2", "#st3"], { color: "#ffffff", duration: 0.3 }, 15.85);
+
+  /* 창 안쪽 동작 */
+  tl.fromTo("#t1", { scaleX: 0.05 }, { scaleX: 1, duration: 3.6, ease: "none" }, 0);
+  type("#k2", 4.4, 0.7);
+  tl.fromTo(".d2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out", stagger: 0.3 }, 5.3);
+  type("#k3a", 8.4, 0.4); type("#k3b", 8.8, 0.25); type("#k3c", 9.05, 0.15); type("#k3d", 9.35, 0.45); type("#k3e", 9.8, 0.4); type("#k3f", 10.2, 0.08);
+  tl.fromTo("#hello4", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 12.45);
+  tl.fromTo("#t4", { scaleX: 0 }, { scaleX: 1, duration: 3, ease: "none" }, 12.4);
+  tl.fromTo("#ok", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, 13.4);
+  type("#k5", 16.35, 0.5);
+  tl.fromTo("#t5", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power1.inOut" }, 16.9);
+  tl.fromTo("#file", { opacity: 0, y: 50, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 17.55);
+  tl.fromTo("#beam", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 17.9);
+  tl.fromTo("#beam b", { offsetDistance: "0%" }, { offsetDistance: "100%", duration: 2.05, ease: "none" }, 17.9);
+
+  window.__timelines["explainer-slide"] = tl;
+</script>
+</body>
+</html>

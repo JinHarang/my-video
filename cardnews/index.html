@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1080">
+<title>카드뉴스: HTML에서 MP4까지</title>
+<link rel="stylesheet" href="assets/swiper-bundle.min.css">
+<script src="assets/gsap.min.js"></script>
+<script src="assets/swiper-bundle.min.js"></script>
+<style>
+  @font-face{font-family:"Noto Sans KR";src:url("assets/fonts/NotoSansKR-VF.woff2") format("woff2");font-weight:100 900;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1080px;height:1080px;overflow:hidden;background:#06100D;}
+  #root{position:absolute;inset:0;font-family:"Noto Sans KR",sans-serif;color:#fff;background:#06100D;}
+  .clip{position:absolute;inset:0;}
+  #deck,.swiper-slide{width:1080px;height:1080px;}
+  .swiper-wrapper,.swiper-slide{transition:none!important;}
+  .card{position:relative;overflow:hidden;}
+  /* Magic UI Dot Pattern을 참고한 옅은 점 무늬 */
+  .card::before{content:"";position:absolute;inset:0;background-image:radial-gradient(currentColor 2px,transparent 2.5px);background-size:36px 36px;opacity:.09;}
+  .c1{background:#0B7F58;} .c2{background:#0B1B17;} .c3{background:#2A1157;} .c4{background:#F6D860;color:#0B1B17;} .c5{background:#0B7F58;}
+  .no{position:absolute;left:84px;top:72px;font-size:64px;line-height:1;font-weight:900;letter-spacing:-0.03em;}
+  .word{position:absolute;left:76px;top:142px;font-size:216px;line-height:1.1;font-weight:900;letter-spacing:-0.05em;white-space:nowrap;}
+  .ch{display:inline-block;white-space:pre;}
+  .desc{position:absolute;left:84px;right:84px;top:396px;font-size:56px;line-height:1.3;font-weight:700;letter-spacing:-0.02em;word-break:keep-all;}
+  .stage{position:absolute;left:84px;top:516px;width:912px;height:400px;border-radius:32px;background:rgba(0,0,0,.32);overflow:hidden;}
+  .c2 .stage{background:#16302A;} .c4 .stage{background:#FFF8DC;border:4px solid #0B1B17;}
+  .dots{position:absolute;left:84px;bottom:76px;display:flex;gap:14px;}
+  .dots i{display:block;width:18px;height:18px;border-radius:10px;background:rgba(255,255,255,.35);} .dots i.on{width:64px;background:#fff;}
+  .c4 .dots i{background:rgba(11,27,23,.3);} .c4 .dots i.on{background:#0B1B17;}
+  .code{position:absolute;left:48px;top:44px;font-family:"JetBrains Mono","Noto Sans KR",monospace;font-size:44px;line-height:60px;font-weight:700;white-space:pre;}
+  .t{color:#7CF0C6;}.a{color:#FFD43B;}
+  .raw{position:absolute;left:336px;top:206px;width:240px;text-align:center;font-size:44px;line-height:84px;font-weight:400;color:#111;background:#E4E4E4;border:3px solid #777;}
+  .btn{position:absolute;left:256px;top:130px;width:400px;height:140px;text-align:center;font-size:68px;line-height:136px;font-weight:900;letter-spacing:-0.03em;color:#0B1B17;background-color:#FFD43B;border-radius:70px;}
+  #btn2{top:184px;}
+  .c4 .btn{top:142px;color:#fff;background-color:#2A1157;}
+  .chips{position:absolute;left:48px;top:40px;display:flex;gap:18px;}
+  .chip{font-size:38px;line-height:70px;font-weight:700;padding:0 30px;border-radius:16px;color:#D8E8E1;background-color:#27483F;}
+  .track{position:absolute;left:48px;right:48px;bottom:44px;height:14px;border-radius:14px;background:rgba(255,255,255,.22);overflow:hidden;}
+  .track b{display:block;width:100%;height:100%;background:#FFD43B;transform-origin:left center;} .c4 .track{background:#DCCB87;} .c4 .track b{background:#0B7F58;}
+  .bar{position:absolute;left:0;right:0;top:0;height:70px;display:flex;align-items:center;gap:12px;padding:0 28px;font-size:32px;font-weight:700;color:#fff;background:#0B1B17;} .bar i{width:16px;height:16px;border-radius:50%;background:#7C8F88;} .bar span{margin-left:10px;}
+  .ring{position:absolute;left:256px;top:142px;width:400px;height:140px;border-radius:70px;border:8px solid #2A1157;}
+  #cursor{position:absolute;left:566px;top:236px;}
+  .file{position:absolute;left:176px;top:212px;width:560px;height:136px;border-radius:28px;text-align:center;font-size:68px;line-height:130px;font-weight:900;color:#0B1B17;background:#FFD43B;}
+  /* Magic UI Border Beam (MIT) */
+  .beam{position:absolute;inset:-14px;border-radius:40px;border:8px solid transparent;-webkit-mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;mask-composite:intersect;}
+  .beam b{position:absolute;width:220px;aspect-ratio:1;background:linear-gradient(to left,#fff,#7CF0C6,transparent);offset-path:rect(0 auto auto 0 round 40px);}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cardnews" data-start="0" data-duration="15"
+     data-width="1080" data-height="1080" data-fps="30">
+
+  <!-- 카드 5장이 정육면체처럼 돌아간다: Swiper cube (MIT) -->
+  <section id="s-deck" class="clip" data-start="0" data-duration="15" data-track-index="1" data-track-kind="graphics">
+    <div id="deck" class="swiper"><div class="swiper-wrapper">
+    <!-- 카드 01 0–3s -->
+    <div id="c1" class="swiper-slide card c1" data-layout-allow-overflow>
+      <div class="no">01</div>
+      <h2 id="t1" class="word">HTML</h2>
+      <div id="b1" class="desc">화면에 넣을 내용을 적어요</div>
+      <div id="s1" class="stage">
+        <div class="code"><div id="k1"><span class="t">&lt;button&gt;</span>시작하기<span class="t">&lt;/button&gt;</span></div></div>
+        <div id="raw" class="raw">시작하기</div>
+      </div>
+      <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <!-- 카드 02 3–6s -->
+    <div id="c2" class="swiper-slide card c2" data-layout-allow-overflow>
+      <div class="no">02</div>
+      <h2 id="t2" class="word">CSS</h2>
+      <div id="b2" class="desc">색, 크기, 모양을 꾸며요</div>
+      <div id="s2" class="stage">
+        <div class="chips"><div id="p1" class="chip">배경색</div><div id="p2" class="chip">크기</div><div id="p3" class="chip">둥근 모서리</div></div>
+        <div id="btn2" class="btn">시작하기</div>
+      </div>
+      <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+    <!-- 카드 03 6–9s -->
+    <div id="c3" class="swiper-slide card c3" data-layout-allow-overflow>
+      <div class="no">03</div>
+      <h2 id="t3" class="word">GSAP</h2>
+      <div id="b3" class="desc">언제, 어떻게 움직일지 정해요</div>
+      <div id="s3" class="stage">
+        <div id="g4" class="btn ghost"></div><div id="g3" class="btn ghost"></div><div id="g2" class="btn ghost"></div><div id="g1" class="btn ghost"></div><div id="btn3" class="btn">시작하기</div>
+        <div class="track"><b id="time3"></b></div>
+      </div>
+      <div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+    </div>
+    <!-- 카드 04 9–12s -->
+    <div id="c4" class="swiper-slide card c4" data-layout-allow-overflow>
+      <div class="no">04</div>
+      <h2 id="t4" class="word">Preview</h2>
+      <div id="b4" class="desc">브라우저에서 바로 확인해요</div>
+      <div id="s4" class="stage">
+        <div class="bar"><i></i><i></i><i></i><span>미리보기</span></div><div id="ring" class="ring"></div><div id="btn4" class="btn">시작하기</div>
+        <div class="track"><b id="time4"></b></div>
+        <svg id="cursor" viewBox="0 0 24 24" width="150" height="150"><path d="M5 3 L5 19 L9 15 L12 22 L15 20.5 L11.5 14 L18 14 Z" fill="#0B1B17" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+    </div>
+    <!-- 카드 05 12–15s -->
+    <div id="c5" class="swiper-slide card c5" data-layout-allow-overflow>
+      <div class="no">05</div>
+      <h2 id="t5" class="word">MP4</h2>
+      <div id="b5" class="desc">명령 한 줄로 영상 완성</div>
+      <div id="s5" class="stage">
+        <div class="code"><div id="k5"><span class="t">&gt;</span> npx hyperframes <span class="a">render</span></div></div>
+        <div class="track" style="bottom:auto;top:150px"><b id="time5"></b></div>
+        <div id="file" class="file">video.mp4<div id="beam" class="beam"><b></b></div></div>
+      </div>
+      <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+    </div>
+    </div></div>
+  </section>
+
+  <!-- 소리는 모두 CC0 (assets/sound-LICENSE.txt) -->
+  <audio id="bgm" data-start="0" data-duration="15" data-track-index="2" data-volume="1" src="assets/bgm.wav"></audio>
+  <audio id="turn1" data-start="2.78" data-duration="0.8" data-track-index="3" data-volume="0.4" src="assets/whoosh-a.mp3"></audio>
+  <audio id="turn2" data-start="5.63" data-duration="0.72" data-track-index="3" data-volume="0.65" src="assets/whoosh-b.mp3"></audio>
+  <audio id="turn3" data-start="8.78" data-duration="0.8" data-track-index="3" data-volume="0.4" src="assets/whoosh-a.mp3"></audio>
+  <audio id="turn4" data-start="11.63" data-duration="0.72" data-track-index="3" data-volume="0.65" src="assets/whoosh-b.mp3"></audio>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+
+  /* 카드 넘김: 3초마다, 영상 시간으로만 계산 */
+  const swiper = new Swiper("#deck", {
+    effect: "cube", width: 1080, height: 1080, speed: 0, allowTouchMove: false, resizeObserver: false, updateOnWindowResize: false,
+    cubeEffect: { shadow: false, slideShadows: true },
+  });
+  const ease = gsap.parseEase("power2.inOut");
+  const slides = [1, 2, 3, 4, 5].map((n) => document.querySelector("#c" + n));
+  const clock = { t: 0 };
+  const turn = () => {
+    let p = 0;
+    for (let i = 1; i < 5; i++) p += ease(Math.min(1, Math.max(0, (clock.t - (i * 3 - 0.3)) / 0.6)));
+    swiper.setProgress(p / 4, 0);
+    /* 큐브 뒤쪽 카드는 숨긴다 */
+    slides.forEach((el, i) => { el.style.visibility = Math.abs(p - i) < 0.999 ? "visible" : "hidden"; });
+  };
+  tl.fromTo(clock, { t: 0 }, { t: 15, duration: 15, ease: "none", onUpdate: turn }, 0);
+  turn();
+
+  const split = (sel) => {
+    const chars = [];
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 1) return walk(n);
+      const f = document.createDocumentFragment();
+      [...n.textContent].forEach((c) => { const e = document.createElement("span"); e.className = "ch"; e.textContent = c; f.append(e); chars.push(e); });
+      n.replaceWith(f);
+    });
+    walk(document.querySelector(sel));
+    return chars;
+  };
+  const type = (sel, at, dur) => { const c = split(sel); c.forEach((e, i) => tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.034 }, at + dur * i / c.length)); };
+  const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, at);
+
+  /* 제목: Magic UI Text Animate의 blurInUp (MIT). 첫 카드는 0초부터 보인다 */
+  for (let n = 1; n <= 5; n++) {
+    const s = (n - 1) * 3;
+    if (n > 1) {
+      tl.fromTo(split("#t" + n), { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power2.out", stagger: 0.035 }, s - 0.15);
+      tl.fromTo("#b" + n, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, s + 0.1);
+    }
+  }
+
+  /* 01 HTML: 태그를 적으면 꾸미지 않은 버튼이 생긴다 */
+  type("#k1", 0.25, 0.95);
+  pop("#raw", 1.4);
+
+  /* 02 CSS: 속성 하나마다 버튼이 바뀐다 */
+  const on = (id, at) => tl.to(id, { backgroundColor: "#FFD43B", color: "#0B1B17", duration: 0.2 }, at);
+  tl.fromTo("#btn2", { backgroundColor: "#E4E4E4", scale: 0.6, borderRadius: 6 }, { backgroundColor: "#FFD43B", duration: 0.25 }, 3.7);
+  on("#p1", 3.65); on("#p2", 4.2); on("#p3", 4.75);
+  tl.to("#btn2", { scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 4.25);
+  tl.to("#btn2", { borderRadius: 70, duration: 0.35, ease: "power2.out" }, 4.8);
+
+  /* 03 GSAP: 같은 움직임을 조금씩 늦게 따라오는 잔상 (카탈로그 echo-trail 방식) */
+  ["#btn3", "#g1", "#g2", "#g3", "#g4"].forEach((id, i) => {
+    const d = i * 0.065;
+    tl.fromTo(id, { x: -230, y: 30, opacity: i ? 0 : 1 }, { x: 230, duration: 0.95, ease: "power2.inOut", immediateRender: true }, 6.5 + d);
+    tl.to(id, { y: -76, duration: 0.475, ease: "sine.out" }, 6.5 + d);
+    tl.to(id, { y: 30, duration: 0.475, ease: "sine.in" }, 6.975 + d);
+    tl.to(id, { x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 7.6 + d);
+    if (i) { tl.set(id, { opacity: 0.42 - i * 0.08 }, 6.5 + d); tl.to(id, { opacity: 0, duration: 0.15 }, 8.3 + d); }
+  });
+  tl.fromTo("#time3", { scaleX: 0 }, { scaleX: 1, duration: 1.9, ease: "none" }, 6.5);
+
+  /* 04 Preview: 커서가 와서 누르면 재생된다 (카탈로그 oversized-cursor) */
+  tl.fromTo("#cursor", { x: 330, y: 190 }, { x: 0, y: 0, duration: 0.6, ease: "power3.out" }, 9.55);
+  tl.to("#cursor", { scale: 0.86, transformOrigin: "20% 12%", duration: 0.1, ease: "power2.in" }, 10.35);
+  tl.to("#cursor", { scale: 1, duration: 0.2, ease: "power2.out" }, 10.45);
+  tl.fromTo("#btn4", { scale: 1 }, { scale: 0.93, duration: 0.1, ease: "power2.in" }, 10.35);
+  tl.to("#btn4", { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 10.45);
+  tl.to("#btn4", { backgroundColor: "#0B7F58", duration: 0.15 }, 10.45);
+  tl.fromTo("#ring", { opacity: 0, scale: 1 }, { opacity: 0, scale: 1, duration: 0.01 }, 9);
+  tl.fromTo("#ring", { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 1.35, duration: 0.55, ease: "power2.out", immediateRender: false }, 10.45);
+  tl.fromTo("#time4", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "none" }, 10.5);
+
+  /* 05 MP4 */
+  type("#k5", 12.2, 0.4);
+  tl.fromTo("#time5", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power1.inOut" }, 12.6);
+  pop("#file", 12.9);
+  tl.fromTo("#beam", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 13.2);
+  tl.fromTo("#beam b", { offsetDistance: "0%" }, { offsetDistance: "100%", duration: 1.7, ease: "none" }, 13.2);
+
+  window.__timelines["cardnews"] = tl;
+</script>
+</body>
+</html>

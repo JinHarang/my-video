@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>AI 기술 동향 브리핑 (실습용 예시)</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  @font-face{font-family:"Noto Sans KR";src:url("assets/fonts/NotoSansKR-VF.woff2") format("woff2");font-weight:100 900;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#0B1526;}
+  #root{position:absolute;inset:0;font-family:"Noto Sans KR",sans-serif;color:#fff;background:#0B1526;}
+  .clip{position:absolute;inset:0;}
+  .kicker{position:absolute;left:120px;display:inline-flex;align-items:center;gap:14px;font-size:32px;font-weight:900;letter-spacing:.06em;color:#FF6B6B;}
+  .kicker::before{content:"";width:18px;height:18px;border-radius:50%;background:#E0423A;}
+  #s-badge{z-index:5;}
+  #badge{position:absolute;right:120px;top:84px;font-size:32px;font-weight:900;color:#0B1526;background:#FFD43B;border-radius:10px;padding:8px 22px;}
+  .open-bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E0423A;transform-origin:left center;}
+  .open-title{position:absolute;left:114px;top:340px;font-size:210px;font-weight:900;letter-spacing:-0.04em;line-height:1.1;}
+  .open-date{position:absolute;left:122px;top:600px;font-size:52px;font-weight:700;color:#9FB3D1;}
+  .h-main{position:absolute;left:120px;top:160px;width:1680px;font-size:150px;font-weight:900;letter-spacing:-0.04em;line-height:1.18;word-break:keep-all;}
+  .h-main .ch{display:inline-block;white-space:pre;}
+  .h-main em{font-style:normal;color:#FFD43B;}
+  .sub{position:absolute;left:120px;width:1680px;display:flex;align-items:center;gap:26px;font-size:48px;font-weight:700;word-break:keep-all;}
+  .sub b{flex:none;font-size:30px;font-weight:900;color:#0B1526;background:#10B981;border-radius:10px;padding:6px 14px;}
+  .stat-title{position:absolute;left:120px;top:196px;font-size:72px;font-weight:900;letter-spacing:-0.03em;}
+  .stat{position:absolute;top:370px;width:530px;height:460px;background:rgba(16,35,63,.92);border:2px solid #1E3A5F;border-radius:28px;padding:44px 40px;}
+  .stat .o{font-size:34px;font-weight:700;color:#9FB3D1;margin-bottom:22px;}
+  .stat .v{font-size:132px;font-weight:900;letter-spacing:-0.04em;line-height:1;color:#FFD43B;}
+  .stat .u{font-size:44px;font-weight:700;margin-left:12px;}
+  .stat .l{font-size:36px;font-weight:700;color:#D5E0F3;margin-top:26px;word-break:keep-all;}
+  .stat .d{display:inline-block;margin-top:24px;font-size:30px;font-weight:900;color:#04140F;background:#10B981;border-radius:999px;padding:6px 20px;}
+  .beam{position:absolute;left:-2px;top:-2px;width:530px;height:460px;overflow:visible;pointer-events:none;}
+  .beam rect{fill:none;stroke:#34E3AE;stroke-width:4;stroke-linecap:round;stroke-dasharray:14 86;filter:drop-shadow(0 0 10px #10B981);}
+  .pt{position:absolute;left:120px;width:1680px;display:flex;align-items:baseline;gap:24px;font-size:60px;font-weight:700;letter-spacing:-0.02em;word-break:keep-all;}
+  .pt span{flex:none;color:#10B981;font-weight:900;}
+  .progress{position:absolute;left:120px;top:910px;width:1680px;height:10px;background:#1E3A5F;border-radius:10px;overflow:hidden;}
+  .progress i{display:block;width:100%;height:100%;background:#10B981;transform-origin:left center;}
+  .src{position:absolute;left:120px;right:120px;top:330px;text-align:center;}
+  .src .t{font-size:80px;font-weight:900;letter-spacing:-0.03em;word-break:keep-all;}
+  .src .rule{width:220px;height:8px;border-radius:8px;background:#10B981;margin:40px auto;}
+  .src .s{font-size:40px;font-weight:700;color:#9FB3D1;}
+  .src .n{font-size:40px;font-weight:700;color:#FFD43B;margin-top:22px;}
+  #s-bg{z-index:0;}
+  #bg3d{position:absolute;inset:0;width:1920px;height:1080px;}
+  #bg-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,21,38,.84) 0%,rgba(11,21,38,.78) 50%,rgba(11,21,38,0) 78%),linear-gradient(180deg,rgba(11,21,38,0) 80%,rgba(11,21,38,.72) 87%),linear-gradient(180deg,rgba(11,21,38,.5) 0%,rgba(11,21,38,.12) 60%,rgba(11,21,38,.4) 100%);}
+  .scene{z-index:2;}
+  #s-foot{z-index:1;}
+  #foot{position:absolute;left:120px;right:120px;top:914px;padding-top:16px;border-top:2px solid #2B4A73;display:flex;justify-content:space-between;font-size:34px;line-height:1.4;font-weight:700;color:#C3D2EA;}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="news-brief" data-start="0" data-duration="24"
+     data-width="1920" data-height="1080" data-fps="30">
+
+  <!-- 입체 배경 0–24s (three.js, MIT) -->
+  <div id="s-bg" class="clip" data-start="0" data-duration="24" data-track-index="0" data-track-kind="graphics">
+    <canvas id="bg3d" width="1920" height="1080"></canvas>
+    <div id="bg-shade"></div>
+  </div>
+
+  <!-- ① 오프닝 0–2.5s -->
+  <section id="s-open" class="clip scene" data-start="0" data-duration="2.5" data-track-index="1" data-track-kind="graphics">
+    <div id="open-bar" class="open-bar"></div>
+    <div id="open-kicker" class="kicker" style="top:262px">BREAKING</div>
+    <h1 id="open-title" class="open-title">AI 기술 동향</h1>
+    <div id="open-date" class="open-date">2026.12.30 · 오늘의 핵심 3가지</div>
+  </section>
+
+  <!-- ② 헤드라인 2.5–8s -->
+  <section id="s-head" class="clip scene" data-start="2.5" data-duration="5.5" data-track-index="1" data-track-kind="graphics">
+    <h2 id="h-main" class="h-main">정부, <em>프론티어 AI</em> 기업에<br>4조 6,450억 원 출자 추진</h2>
+    <div id="h-sub1" class="sub" style="top:568px"><b>01</b>민관 공동 출자 AI 기업, 2027년 중 출범 목표</div>
+    <div id="h-sub2" class="sub" style="top:672px"><b>02</b>구글 ‘제미나이 4’ 코드 해킹 유출, FBI 수사</div>
+    <div id="h-sub3" class="sub" style="top:776px"><b>03</b>오라클, 오픈AI 칩 구매 자금 차입 보도</div>
+  </section>
+
+  <!-- ③ 핵심 수치 8–14s -->
+  <section id="s-stats" class="clip scene" data-start="8" data-duration="6" data-track-index="1" data-track-kind="graphics">
+    <h2 id="stat-title" class="stat-title">숫자로 보는 오늘</h2>
+    <div id="stat1" class="stat" style="left:120px">
+      <div class="o">한국 정부</div>
+      <div><span class="v">4.6</span><span class="u">조 원</span></div>
+      <div class="l">프론티어 AI 기업 출자</div><div class="d">2027년 추진안</div>
+      <svg class="beam" viewBox="0 0 530 460"><rect id="beam1" x="2" y="2" width="526" height="456" rx="27" pathLength="100"/></svg>
+    </div>
+    <div id="stat2" class="stat" style="left:695px">
+      <div class="o">구글</div>
+      <div><span class="v">2</span><span class="u">종</span></div>
+      <div class="l">코드가 유출된 AI 모델</div><div class="d">제미나이 4 계열</div>
+      <svg class="beam" viewBox="0 0 530 460"><rect id="beam2" x="2" y="2" width="526" height="456" rx="27" pathLength="100"/></svg>
+    </div>
+    <div id="stat3" class="stat" style="left:1270px">
+      <div class="o">오라클</div>
+      <div><span class="v">157</span><span class="u">억 달러</span></div>
+      <div class="l">신용협약 차입 한도</div><div class="d">최대 금액</div>
+      <svg class="beam" viewBox="0 0 530 460"><rect id="beam3" x="2" y="2" width="526" height="456" rx="27" pathLength="100"/></svg>
+    </div>
+  </section>
+
+  <!-- ④ 본문 14–20s -->
+  <section id="s-points" class="clip scene" data-start="14" data-duration="6" data-track-index="1" data-track-kind="graphics">
+    <div id="pt-kicker" class="kicker" style="top:196px">한 걸음 더</div>
+    <div id="pt1" class="pt" style="top:330px"><span>①</span>정부 지분은 30% 이하, 민간이 70% 이상 보유</div>
+    <div id="pt2" class="pt" style="top:490px"><span>②</span>구글 “고객·학습 데이터 접근 흔적 없어”</div>
+    <div id="pt3" class="pt" style="top:650px"><span>③</span>오라클, 11월 30일 기준 실제 인출액은 없음</div>
+    <div id="pt-progress" class="progress"><i id="pt-bar"></i></div>
+  </section>
+
+  <!-- ⑤ 출처 20–24s -->
+  <section id="s-src" class="clip scene" data-start="20" data-duration="4" data-track-index="1" data-track-kind="graphics">
+    <div class="src">
+      <div id="src-t" class="t">출처 · 아시아경제, 매일경제, 제민일보</div>
+      <div id="src-rule" class="rule"></div>
+      <div id="src-s" class="s">2026.12.30 보도 기준 · 오라클 건은 더인포메이션 인용 보도</div>
+      <div id="src-n" class="n">실습용으로 만든 예시 영상이며 실제 방송 뉴스가 아닙니다</div>
+    </div>
+  </section>
+
+  <!-- 하단 출처 2.5–20s -->
+  <div id="s-foot" class="clip" data-start="2.5" data-duration="17.5" data-track-index="5" data-track-kind="graphics">
+    <div id="foot"><span>출처 · 아시아경제, 매일경제, 제민일보</span><span>2026.12.30 보도</span></div>
+  </div>
+
+  <!-- 상시 표시 0–24s -->
+  <div id="s-badge" class="clip" data-start="0" data-duration="24" data-track-index="2" data-track-kind="graphics">
+    <div id="badge">실습용 예시</div>
+  </div>
+
+  <!-- 소리는 모두 CC0 (assets/sound-LICENSE.txt) -->
+  <audio id="bgm" data-start="0" data-duration="24" data-track-index="3" data-volume="0.85" src="assets/bgm.wav"></audio>
+  <audio id="sfx-head" data-start="2.3" data-duration="0.8" data-track-index="4" data-volume="0.5" src="assets/whoosh-a.mp3"></audio>
+  <audio id="sfx-stats" data-start="7.65" data-duration="0.72" data-track-index="4" data-volume="0.8" src="assets/whoosh-b.mp3"></audio>
+  <audio id="sfx-points" data-start="13.8" data-duration="0.8" data-track-index="4" data-volume="0.5" src="assets/whoosh-a.mp3"></audio>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const slide = (id, at) => tl.fromTo(id, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, at);
+  const rise = (id, y, d, at) => tl.fromTo(id, { opacity: 0, y: y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const fade = (id, at) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.4 }, at);
+
+  /* ① 오프닝 */
+  tl.fromTo("#open-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 0);
+  slide("#open-kicker", 0.1);
+  rise("#open-title", 60, 0.6, 0.25);
+  fade("#open-date", 0.7);
+  tl.to("#s-open > *", { opacity: 0, duration: 0.25 }, 2.2);
+
+  /* ② 헤드라인 */
+  // 헤드라인: 글자 단위로 순서대로 드러남
+  const head = document.querySelector("#h-main");
+  const split = (node) => [...node.childNodes].forEach((n) => {
+    if (n.nodeType === 1) return split(n);
+    if (n.nodeType !== 3) return;
+    const f = document.createDocumentFragment();
+    [...n.textContent].forEach((c) => { const e = document.createElement("span"); e.className = "ch"; e.textContent = c; f.append(e); });
+    n.replaceWith(f);
+  });
+  split(head);
+  tl.fromTo("#h-main .ch", { opacity: 0, y: 70, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.022 }, 2.55);
+  fade("#foot", 2.7);
+  tl.to("#foot", { opacity: 0, duration: 0.25 }, 19.7);
+  slide("#h-sub1", 3.4);
+  slide("#h-sub2", 3.9);
+  slide("#h-sub3", 4.4);
+  tl.to("#s-head > *", { opacity: 0, duration: 0.25 }, 7.7);
+
+  /* ③ 수치 카드 */
+  fade("#stat-title", 8.05);
+  ["#stat1", "#stat2", "#stat3"].forEach((id, i) =>
+    tl.fromTo(id, { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 8.2 + i * 0.25));
+  // 숫자 카운트업: 프레임마다 값을 직접 지정해 어느 시점으로 이동해도 같은 값
+  [["#stat1 .v", 4.6, 1], ["#stat2 .v", 2, 0], ["#stat3 .v", 157, 0]].forEach(([id, end, dp], i) => {
+    const at = 8.2 + i * 0.25;
+    for (let f = 0; f <= 30; f++) tl.set(id, { textContent: (end * (1 - Math.pow(1 - f / 30, 3))).toFixed(dp) }, at + f / 30);
+  });
+  // 테두리를 한 바퀴 도는 빛
+  ["#beam1", "#beam2", "#beam3"].forEach((id, i) => {
+    tl.fromTo(id, { strokeDashoffset: 0 }, { strokeDashoffset: -100, duration: 1.6, ease: "power1.inOut" }, 9.6 + i);
+    tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.25 }, 9.6 + i);
+    tl.to(id, { opacity: 0, duration: 0.35 }, 10.85 + i);
+  });
+  ["#stat1 .d", "#stat2 .d", "#stat3 .d"].forEach((id, i) =>
+    tl.fromTo(id, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 9.8 + i));
+  tl.to("#s-stats > *", { opacity: 0, duration: 0.25 }, 13.7);
+
+  /* ④ 본문 */
+  fade("#pt-kicker", 14.05);
+  slide("#pt1", 14.2);
+  slide("#pt2", 15.2);
+  slide("#pt3", 16.2);
+  tl.fromTo("#pt-bar", { scaleX: 0 }, { scaleX: 1, duration: 5.4, ease: "none" }, 14.2);
+  tl.to("#s-points > *", { opacity: 0, duration: 0.25 }, 19.7);
+
+  /* ⑤ 출처 */
+  rise("#src-t", 40, 0.6, 20.1);
+  tl.fromTo("#src-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 20.3);
+  fade("#src-s", 20.5);
+  fade("#src-n", 20.7);
+  tl.to(["#src-t", "#src-rule", "#src-s", "#src-n", "#badge", "#s-bg > *"], { opacity: 0, duration: 0.3 }, 23.6);
+
+  window.__timelines["news-brief"] = tl;
+</script>
+<script type="module">
+  // three.js 점 물결. 화면은 오직 영상 시간(t)으로만 결정된다.
+  import * as THREE from "./assets/three.module.min.js";
+  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("bg3d"), alpha: true, antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(1920, 1080, false);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1920 / 1080, 0.1, 100);
+  const W = 150, D = 80, pos = new Float32Array(W * D * 3);
+  for (let i = 0, z = 0; z < D; z++) for (let x = 0; x < W; x++) { pos[i++] = (x / (W - 1) - 0.5) * 46; pos[i++] = 0; pos[i++] = -z * 0.42 + 4; }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, uniforms: { t: { value: 0 } },
+    vertexShader: `uniform float t; varying float h; varying float fogv;
+      void main(){ vec3 p = position;
+        h = sin(p.x*.38 + t*.55)*.55 + sin(p.z*.5 - t*.7)*.45 + sin((p.x+p.z)*.22 + t*.35)*.5;
+        p.y = h * .8; vec4 m = modelViewMatrix * vec4(p,1.);
+        fogv = smoothstep(32., 7., -m.z); gl_PointSize = 74. / -m.z; gl_Position = projectionMatrix * m; }`,
+    fragmentShader: `varying float h; varying float fogv;
+      void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard;
+        vec3 c = mix(vec3(.16,.33,.60), vec3(.08,.78,.56), smoothstep(-.3, 1.3, h));
+        gl_FragColor = vec4(c, smoothstep(.5,.3,d) * fogv * .9); }`,
+  });
+  scene.add(new THREE.Points(geo, mat));
+  const draw = (t) => {
+    mat.uniforms.t.value = t;
+    camera.position.set(Math.sin(t * 0.12) * 1.6, 4.2, 9);
+    camera.lookAt(0, 1.4, -8);
+    renderer.render(scene, camera);
+  };
+  window.addEventListener("hf-seek", (e) => draw(e.detail.time));
+  draw(0);
+</script>
+</body>
+</html>

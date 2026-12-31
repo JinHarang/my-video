@@ -1,0 +1,11 @@
+# 따로 있는 저장소
+k-skills-test_/
+# 만들어지는 파일
+out/
+.hyperframes/
+.thumbnails/
+.waveform-cache/
+node_modules/
+# 재배포 조건을 확인하지 않은 음원 (영상에는 쓰지 않음)
+.media/
+assets/whoosh.mp3

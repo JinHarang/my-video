@@ -1,0 +1,6 @@
+모두 CC0 1.0 (퍼블릭 도메인) https://creativecommons.org/publicdomain/zero/1.0/
+2026-12-30 Freesound 원본 페이지에서 확인
+
+bgm.wav      "[Synth loop] 120 bpm 80's melody loop" - waveplaySFX  https://freesound.org/people/waveplaySFX/sounds/246385 (15초로 자르고 음량 조정)
+whoosh-a.mp3 "Whoosh #1" - Kinoton  https://freesound.org/people/Kinoton/sounds/427823
+whoosh-b.mp3 "whoosh.wav" - LloydEvans09  https://freesound.org/people/LloydEvans09/sounds/332003
